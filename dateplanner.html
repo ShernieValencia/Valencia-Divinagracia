@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Delencia Sparks Date Planner</title>
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Color Palette Variables based on the image: */
+        :root {
+            --color-primary-accent: #C00645; 
+            --color-secondary-accent: #D05D65; 
+            --color-card-bg: #E1848C; 
+            --color-text-on-light: #444; 
+            --color-light-bg: #E7CDCE; 
+            --color-background-subtle: #FDF4F6; 
+        }
+
+        /* Music Instruction Styling */
+        .music-instruction {
+            color: var(--color-secondary-accent);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* --- Hiding the audio element --- */
+        #background-music {
+            display: none;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--color-light-bg);
+            color: var(--color-text-on-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Typography & Header */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--color-primary-accent);
+            margin: 0;
+        }
+
+        h2 {
+            color: var(--color-secondary-accent);
+            border-bottom: 2px solid var(--color-secondary-accent);
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .planner-header {
+            background-color: var(--color-background-subtle); 
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--color-secondary-accent);
+            position: relative; 
+        }
+        
+        /* Home Button and Music Button Styling */
+        .home-button, .music-button {
+            position: absolute;
+            top: 15px;
+            font-size: 2.5rem;
+            color: var(--color-primary-accent);
+            text-decoration: none;
+            transition: color 0.2s, transform 0.2s;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .home-button {
+            left: 20px;
+        }
+        
+        .music-button {
+            right: 20px;
+            font-size: 1.8rem;
+        }
+
+        .home-button:hover, .music-button:hover {
+            color: #A3053A; 
+            transform: scale(1.05);
+        }
+
+        /* Main Layout */
+        .planner-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        .date-input-form, .date-list-section {
+            flex: 1;
+            padding: 20px;
+            background-color: #fff; 
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--color-secondary-accent);
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            width: 95%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--color-primary-accent);
+            outline: none;
+        }
+
+        /* Buttons */
+        .add-button {
+            background-color: var(--color-primary-accent);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .add-button:hover {
+            background-color: #A3053A;
+        }
+
+        /* Date Cards */
+        .date-card {
+            background-color: var(--color-card-bg); /* #E1848C */
+            border: 1px solid #EAA8AC;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .date-card h3 {
+            color: var(--color-primary-accent);
+            margin-top: 0;
+            border-bottom: 1px dashed var(--color-secondary-accent);
+            padding-bottom: 5px;
+        }
+
+        .delete-button {
+            background-color: var(--color-secondary-accent);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+
+        .delete-button:hover {
+            background-color: var(--color-primary-accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .planner-container {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .home-button {
+                font-size: 2rem;
+                top: 10px;
+                left: 10px;
+            }
+            .music-button {
+                 top: 15px;
+                 right: 15px;
+                 font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body id="top">
+    
+    <audio autoplay loop muted id="background-music">
+        <source src="Snowman.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <header class="planner-header">
+        <a href="dashboard.html" class="home-button" title="Go to Delencia Sparks Homepage">
+            <i class="fas fa-heart"></i>
+        </a>
+        
+        <button id="music-toggle-button" class="music-button" title="Toggle Background Music">
+            <i class="fas fa-volume-off" id="music-icon"></i>
+        </button>
+
+        <h1>Your Next Romantic Adventure</h1>
+        <p>Plan a date that will sweep them off their feet.</p>
+        
+
+    </header>
+
+    <main class="planner-container">
+        <section class="date-input-form">
+            <h2>✨ Plan Your Date</h2>
+            <form id="dateForm">
+                <div class="form-group">
+                    <label for="dateName">Date Theme/Name:</label>
+                    <input type="text" id="dateName" name="dateName" placeholder="E.g., Sunset Picnic, Cozy Movie Night" required>
+                </div>
+                <div class="form-group">
+                    <label for="dateDetails">Details & Location:</label>
+                    <textarea id="dateDetails" name="dateDetails" rows="3" placeholder="Describe the plan and where it will happen..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="dateBudget">Estimated Budget ($):</label>
+                    <input type="number" id="dateBudget" name="dateBudget" placeholder="E.g., 50 (optional)">
+                </div>
+                <button type="submit" class="add-button">Add Date Idea</button>
+            </form>
+        </section>
+
+        <section class="date-list-section">
+            <h2>🗓️ Planned Dates</h2>
+            <div id="dateList" class="date-list">
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const STORAGE_KEY = 'romanticDatePlannerDates';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- MUSIC SETUP (RELIABLE) ---
+            const music = document.getElementById('background-music');
+            const toggleButton = document.getElementById('music-toggle-button');
+            const musicIcon = document.getElementById('music-icon');
+
+            if (music) {
+                // Set volume to 50%
+                music.volume = 0.5;
+                
+                // Set initial icon state (muted)
+                musicIcon.className = 'fas fa-volume-off'; 
+
+                // Event listener for the Mute/Unmute button
+                toggleButton.addEventListener('click', () => {
+                    if (music.muted) {
+                        // Attempt to unmute and play
+                        music.muted = false;
+                        music.play().then(() => {
+                            // Success: update icon
+                            musicIcon.className = 'fas fa-volume-up';
+                        }).catch(e => {
+                            // Failure (e.g., file not found): re-mute
+                            console.error("Music play failed after user click:", e);
+                            music.muted = true;
+                            musicIcon.className = 'fas fa-volume-off';
+                        });
+
+                    } else {
+                        // Stop/Mute
+                        music.muted = true;
+                        musicIcon.className = 'fas fa-volume-off';
+                    }
+                });
+            }
+            // --- END MUSIC SETUP ---
+            
+            const dateForm = document.getElementById('dateForm');
+            const dateList = document.getElementById('dateList');
+
+            // 1. Load data when the page loads
+            loadDates();
+
+            // Event listener for adding a new date
+            dateForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Get values from the form
+                const dateData = {
+                    id: Date.now(), // Unique ID for storage/removal
+                    name: document.getElementById('dateName').value,
+                    details: document.getElementById('dateDetails').value,
+                    budget: document.getElementById('dateBudget').value,
+                };
+
+                addDateToList(dateData);
+                saveDates(dateData, 'add');
+
+                // Clear the form fields
+                dateForm.reset();
+            });
+
+            // Event listener for removing a date
+            dateList.addEventListener('click', function(e) {
+                if (e.target.classList.contains('delete-button')) {
+                    const dateCard = e.target.closest('.date-card');
+                    const dateId = parseInt(dateCard.dataset.id);
+
+                    // Remove from storage and list
+                    saveDates(dateId, 'remove');
+                    dateCard.remove();
+                }
+            });
+
+            /**
+             * Retrieves dates from local storage and displays them.
+             */
+            function loadDates() {
+                const datesJSON = localStorage.getItem(STORAGE_KEY);
+                const dates = datesJSON ? JSON.parse(datesJSON) : [];
+
+                if (dates.length === 0) {
+                    // Display a default message if no dates are saved
+                    dateList.innerHTML = '<p style="text-align: center; color: var(--color-secondary-accent);">No dates planned yet. Start planning!</p>';
+                } else {
+                    // Prepend dates to the list so the newest is on top
+                    dates.reverse().forEach(date => addDateToList(date));
+                }
+            }
+
+            /**
+             * Creates and adds a new date idea card to the DOM.
+             */
+            function addDateToList(dateData) {
+                const dateCard = document.createElement('div');
+                dateCard.classList.add('date-card');
+                dateCard.dataset.id = dateData.id; // Store the ID on the DOM element
+
+                // Format budget for display
+                const budgetDisplay = dateData.budget ? `$${dateData.budget}` : 'Not Specified';
+
+                dateCard.innerHTML = `
+                    <h3>${dateData.name}</h3>
+                    <p><strong>Details:</strong> ${dateData.details}</p>
+                    <p><strong>Budget:</strong> ${budgetDisplay}</p>
+                    <button class="delete-button">Remove</button>
+                `;
+
+                // If the list has the default message, clear it first
+                if (dateList.querySelector('p[style*="text-align: center"]')) {
+                    dateList.innerHTML = '';
+                }
+                dateList.prepend(dateCard);
+            }
+
+            /**
+             * Saves or updates the dates array in local storage.
+             */
+            function saveDates(data, action) {
+                const datesJSON = localStorage.getItem(STORAGE_KEY);
+                let dates = datesJSON ? JSON.parse(datesJSON) : [];
+
+                if (action === 'add') {
+                    // Add the new date object
+                    dates.push(data);
+                } else if (action === 'remove') {
+                    // Filter out the date with the matching ID
+                    const idToRemove = data; // data is the ID in this case
+                    dates = dates.filter(date => date.id !== idToRemove);
+                }
+
+                // Save the updated array back to local storage
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dates));
+            }
+        });
+    </script>
+</body>
+</html>

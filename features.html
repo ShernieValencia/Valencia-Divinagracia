@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Romantic Date Ride Ticket</title>
+<link rel="icon" type="image/x-icon" href="LOGO.png">
+
+<style>
+:root{
+--primary:#C00645;--secondary:#D05D65;--accent:#E1848C;
+--background:#EAA8AC;--surface:#E7CDCE;
+--route:#6a4cff;
+}
+body{
+margin:0;font-family:"Segoe UI",sans-serif;
+background:linear-gradient(180deg,var(--background),var(--surface));
+}
+
+/* Home Button */
+.home-btn{
+position:fixed;top:20px;left:20px;
+padding:18px 34px;font-size:1.15rem;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+color:white;border-radius:40px;text-decoration:none; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+box-shadow:0 8px 25px rgba(0,0,0,.35);
+z-index:999;
+}
+
+/* Layout */
+.main{display:flex;gap:30px;padding:90px 30px;flex-wrap:wrap;justify-content:center}
+
+/* Ticket */
+.ticket{
+width:380px;background:var(--surface);
+border-radius:22px;overflow:hidden;
+box-shadow:0 20px 45px rgba(0,0,0,.25)
+}
+.ticket-header{
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+color:white;padding:22px;text-align:center
+}
+.route-row{
+display:flex;justify-content:space-between;
+padding:18px;font-weight:bold;color:var(--primary)
+}
+.details{
+border-top:1px dashed var(--accent);
+padding:18px;display:grid;grid-template-columns:1fr 1fr;
+gap:14px;font-size:.85rem
+}
+.details span{color:var(--secondary);font-weight:bold}
+.status{
+display:none;background:var(--secondary);
+color:white;text-align:center;padding:14px;font-weight:bold
+}
+
+/* Driver */
+.driver{
+display:none; /* hidden by default */
+padding:12px;
+text-align:center;
+color:var(--primary);
+margin-top:12px;
+border-top:1px dashed var(--accent);
+}
+.driver img{
+width:80px;border-radius:50%;margin-bottom:8px;
+}
+.driver h3, .driver p{
+margin:2px 0;
+}
+
+/* Ride image */
+.ride-image{display:none;padding:15px}
+.ride-image img{width:100%;border-radius:18px}
+
+/* Editor */
+.editor{
+width:300px;padding:22px;background:var(--surface);
+border-radius:22px;box-shadow:0 15px 35px rgba(0,0,0,.25)
+}
+.editor select,.editor input,.editor button{
+width:100%;margin-bottom:12px;padding:9px;
+border-radius:10px;border:none
+}
+.editor button{background:var(--primary);color:white;font-weight:bold}
+
+/* Driver Chat */
+.driver-chat{
+display:none;
+margin-top:12px;
+padding:12px;
+background:#f8e7eb;
+border-radius:12px;
+max-height:250px;
+overflow-y:auto;
+text-align:left;
+}
+.driver-chat p{margin:4px 0;font-size:0.9rem;}
+.chat-input{display:flex;gap:6px;margin-top:8px;}
+.chat-input input{
+flex:1;
+padding:10px;
+border-radius:10px;
+border:1px solid #ccc;
+font-size:1rem;
+}
+.chat-input button{
+padding:10px 16px;
+border:none;
+border-radius:10px;
+background:#C00645;color:white;font-weight:bold;
+cursor:pointer;
+}
+
+/* Vehicle Images */
+.vehicle-selection{
+display:flex;
+gap:10px;
+margin-top:12px;
+justify-content:center;
+}
+.vehicle-selection img{
+
+    width:120px;   /* increased from 80px */
+    height:80px;   /* increased from 50px */
+    border-radius:10px;
+    border:2px solid transparent;
+    cursor:pointer;
+    object-fit:cover;
+    transition:0.2s;
+}
+.vehicle-selection img.selected{
+    border-color:var(--primary);
+}
+
+
+/* Map */
+.map-container{
+width:420px;height:520px;display:none;
+border-radius:22px;overflow:hidden;position:relative;
+box-shadow:0 20px 45px rgba(0,0,0,.25)
+}
+.map-container iframe{width:100%;height:100%;border:0}
+
+
+/* Distance Badge */
+.distance{
+position:absolute;top:12px;left:12px;
+background:white;padding:6px 10px;
+border-radius:20px;font-size:.8rem;
+font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,.2)
+}
+
+/* Footer */
+.footer{
+background:var(--accent);color:white;
+padding:14px;text-align:center
+}
+</style>
+</head>
+
+<body>
+
+<!-- Home Button -->
+<a class="home-btn" href="dashboard.html">Delencia Sparks</a>
+
+
+
+
+<div class="main">
+
+<!-- Ticket Section -->
+<div class="ticket">
+<div class="ticket-header">
+<h1>Romantic Ride Ticket</h1>
+<small>Cebu Date Ride</small>
+</div>
+
+<div class="route-row">
+<div>Pickup<br><small>University of Cebu – Main Campus</small></div>
+<div>🚗❤️</div>
+<div>Destination<br><small id="destText">—</small></div>
+</div>
+
+<div class="details">
+<div><span>Date</span><div id="dateText">—</div></div>
+<div><span>Time</span><div id="timeText">—</div></div>
+<div><span>Ride</span><div id="rideText">—</div></div>
+<div><span>Price</span><div id="priceText">—</div></div>
+</div>
+
+<div class="status" id="statusText"></div>
+
+<!-- Driver profile hidden initially -->
+<div class="driver" id="driverInfo">
+<img src="driver.jpg" alt="Driver">
+<h3>Marco Dela Cruz</h3>
+<p>⭐ 4.9 Rating</p>
+<p>🚗 3,245 trips completed</p>
+<p>📍 Cebu City</p>
+<p>💬 Friendly • Safe • On-time</p>
+</div>
+
+<div class="ride-image" id="rideImage">
+<img id="rideImg">
+</div>
+
+<div class="footer">💖 One ride. One date. Endless memories.</div>
+</div>
+
+<!-- Booking Editor -->
+<div class="editor">
+<h2>Book Ride</h2>
+<select id="destination">
+<option value="IT Park Cebu" data-km="4.9">IT Park Cebu</option>
+<option value="Ayala Center Cebu" data-km="3.2">Ayala Center Cebu</option>
+<option value="SM Seaside Cebu" data-km="7.8">SM Seaside Cebu</option>
+<option value="Temple of Leah Cebu" data-km="6.4">Temple of Leah Cebu</option>
+<option value="Tops Lookout Cebu" data-km="5.5">Tops Lookout Cebu</option>
+</select>
+<input type="date" id="date">
+<input type="time" id="time">
+<select id="ride">
+<option>Motor Ride</option>
+<option>Car Taxi</option>
+<option>Luxury Car</option>
+</select>
+<button onclick="bookRide()">Book Ride</button>
+
+<!-- Driver Chat under Book Ride button -->
+<div class="driver-chat" id="driverChat">
+  <div id="chatMessages">
+    <p><strong>Driver:</strong> Hello! I'm on my way.</p>
+    <p><strong>You:</strong> Great, see you soon!</p>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<!-- Vehicle images under chat -->
+<div class="vehicle-selection" id="vehicleSelection">
+  <img src="1car.jpg" alt="Motor" id="motor" class="selected" onclick="selectVehicle('motor')">
+  <img src="2car.jpg" alt="Taxi" id="taxi" onclick="selectVehicle('taxi')">
+  <img src="car3.jpg" alt="Car" id="car" onclick="selectVehicle('car')">
+</div>
+</div>
+
+<!-- Map -->
+<div class="map-container" id="mapBox">
+<iframe id="mapFrame"></iframe>
+<div class="directions">
+<svg viewBox="0 0 100 100">
+<path d="M20 75 Q50 55 75 30" class="route-line"/>
+</svg>
+<div class="pin start"></div>
+<div class="pin end"></div>
+<div class="distance" id="distanceText">4.9 km</div>
+</div>
+</div>
+
+<script>
+function bookRide(){
+    const dest = destination.value;
+    const km = destination.selectedOptions[0].dataset.km;
+
+    destText.innerText = dest;
+    dateText.innerText = date.value || "—";
+    timeText.innerText = time.value || "—";
+    rideText.innerText = ride.value;
+
+    if(ride.value==="Motor Ride") priceText.innerText="₱120";
+    else if(ride.value==="Car Taxi") priceText.innerText="₱250";
+    else priceText.innerText="₱450";
+
+    distanceText.innerText = km + " km";
+
+    statusText.style.display="block";
+    statusText.innerText="🔄 Recalculating route…";
+
+    setTimeout(()=>{
+        statusText.innerText="🚗 Your Uber is on the way 💕";
+        document.getElementById("driverInfo").style.display = "block"; // show driver profile
+        document.getElementById("driverChat").style.display = "block"; // show chat
+    },2000);
+
+    mapFrame.src=`https://www.google.com/maps?q=${encodeURIComponent(dest+", Cebu")}&output=embed`;
+    mapBox.style.display="block";
+}
+
+function sendMessage() {
+    const input = document.getElementById("chatInput");
+    const msg = input.value.trim();
+    if(msg){
+        const chatMessages = document.getElementById("chatMessages");
+        const p = document.createElement("p");
+        p.innerHTML = `<strong>You:</strong> ${msg}`;
+        chatMessages.appendChild(p);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        input.value="";
+    }
+}
+
+// Vehicle selection
+function selectVehicle(vehicleId){
+    const vehicles = document.querySelectorAll('#vehicleSelection img');
+    vehicles.forEach(img => img.classList.remove('selected'));
+    document.getElementById(vehicleId).classList.add('selected');
+}
+</script>
+
+</body>
+</html>

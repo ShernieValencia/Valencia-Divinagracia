@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Couples Cooking Class</title>
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Define the color palette and animation variables using your uploaded palette */
+        :root {
+            /* --- CORRECTED: Using deep red for contrast --- */
+            --color-dark: #B01E49; /* Deep Red/Maroon */
+            --color-medium: #D05D65; /* Dusty Rose/Red */
+            --color-light: #E8607C; /* Lighter Pink */
+            --color-accent: #EAA8AC; /* Pale Pink */
+            --color-background: #FFF0F5; /* Very Light Pink */
+            --transition-duration: 15s;
+        }
+
+        /* ---------------------------------------------------- */
+        /* BODY & GRADIENT BACKGROUND ANIMATION (Valentine's Style) */
+        /* ---------------------------------------------------- */
+        body {
+            margin: 0;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            
+            /* Apply the initial and animated gradient background */
+            background: linear-gradient(135deg, var(--color-background), var(--color-light));
+            background-size: 300% 300%; 
+            background-attachment: fixed; 
+            animation: gradient-shift var(--transition-duration) ease infinite alternate;
+        }
+
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        /* ---------------------------------------------------- */
+        /* HEADER (Home Button) STYLES */
+        /* ---------------------------------------------------- */
+        .page-header {
+            width: 100%;
+            position: absolute; 
+            top: 0;
+            left: 0;
+            z-index: 100;
+            padding: 15px 5%;
+        }
+        
+        .home-button-container {
+            text-align: left;
+        }
+
+        .home-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 15px;
+            background-color: var(--color-medium); 
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .home-button:hover {
+            background-color: var(--color-dark); /* Now visible dark red */
+            transform: translateY(-1px);
+        }
+
+        .home-button i {
+            margin-right: 6px;
+            font-size: 16px;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* NEW: STYLING FOR TOP MIDDLE HEADING CONTAINER */
+        /* ---------------------------------------------------- */
+        .centered-title-container {
+            position: absolute; 
+            top: 20px; 
+            left: 50%;
+            transform: translateX(-50%); 
+            z-index: 90; 
+            text-align: center;
+        }
+
+        /* Styling for the main page title (Stargazing Retreat) */
+        .main-page-title {
+            font-family: 'Georgia', serif; 
+            font-size: 40px;
+            color: var(--color-dark); /* Now visible dark red */
+            margin: 0;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Styling for the Delencia Sparks copy */
+        .secondary-title {
+            font-family: 'Georgia', serif; 
+            font-size: 18px; 
+            color: var(--color-medium); 
+            margin: 5px 0 0 0;
+            font-weight: normal;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 3D SLIDER STYLES */
+        /* ---------------------------------------------------- */
+        .container {
+            perspective: 2000px;
+            width: 300px;
+            height: 400px;
+            position: relative;
+            /* Adjusted margin to clear the two centered titles */
+            margin-top: 150px; 
+            margin-bottom: 50px;
+        }
+
+        .ring {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: rotate 20s linear infinite;
+        }
+
+        .img {
+            position: absolute;
+            width: 280px;
+            height: 380px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); 
+        }
+
+        @keyframes rotate {
+            from { transform: rotateY(0deg); }
+            to  { transform: rotateY(360deg); }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .main-page-title {
+                font-size: 30px;
+            }
+            .secondary-title {
+                font-size: 16px;
+            }
+            .centered-title-container {
+                top: 50px;
+            }
+            .container {
+                margin-top: 130px;
+            }
+            .page-header {
+                 padding: 10px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <div class="home-button-container">
+            <a href="dateideas.html" class="home-button">
+                <i class="fas fa-home"></i> Home
+            </a>
+        </div>
+    </div>
+    
+    <div class="centered-title-container">
+        <h1 class="main-page-title">Couples Cooking Class</h1>
+        <h2 class="secondary-title">Delencia Sparks</h2>
+    </div>
+
+    <div class="container">
+        <div class="ring">
+            <div class="img" style="background-image: url('1Cook.jpg'); transform: rotateY(0deg) translateZ(500px);"></div>
+            <div class="img" style="background-image: url('2Cook.jpg'); transform: rotateY(60deg) translateZ(500px);"></div>
+            <div class="img" style="background-image: url('3Cook.jpg'); transform: rotateY(120deg) translateZ(500px);"></div>
+            <div class="img" style="background-image: url('4Cook.jpg'); transform: rotateY(180deg) translateZ(500px);"></div>
+            <div class="img" style="background-image: url('5Cook.jpg'); transform: rotateY(240deg) translateZ(500px);"></div>
+            <div class="img" style="background-image: url('6Cook.jpg'); transform: rotateY(300deg) translateZ(500px);"></div>
+        </div>
+    </div>
+</body>
+</html>

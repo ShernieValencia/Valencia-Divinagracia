@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Delencia Sparks Date Ideas</title>
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* CSS STYLES */
+
+        /* Color Variables based on the Valentine's Day Palette */
+        :root {
+            --primary-red: #B01E49; /* Deep Red/Maroon for buttons, main accents */
+            --secondary-pink: #E8607C; /* Lighter Pink for text, subtle accents */
+            --background-light: #FFF0F5; /* Blush/Light Pink for gradient start */
+            --text-dark: #333333; /* Dark color for main body text */
+            --text-light: #FFFFFF; /* White for text on dark backgrounds */
+            --card-bg: #FFFFFF; /* White background for cards */
+            --header-bg: rgba(255, 255, 255, 0.9); /* Slightly transparent white header */
+        }
+        
+        /* --- ADDED MUSIC STYLING: Hide the audio element and style the button --- */
+        #background-music {
+            display: none;
+        }
+
+        .music-toggle-container {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .music-button {
+            background: none;
+            border: none;
+            color: var(--primary-red);
+            cursor: pointer;
+            font-size: 1.5em;
+            transition: color 0.3s ease, transform 0.2s;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        .music-button:hover {
+            color: var(--secondary-pink);
+            transform: scale(1.1);
+        }
+
+        .music-instruction {
+            color: var(--secondary-pink);
+            font-size: 0.8rem;
+            font-style: italic;
+            /* Hide on large screens, show on mobile if needed */
+            display: none; 
+        }
+        /* --- END MUSIC STYLING --- */
+
+
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            /* --- GRADIENT BACKGROUND --- */
+            background: linear-gradient(135deg, var(--background-light) 0%, var(--secondary-pink) 100%);
+            background-attachment: fixed;
+            /* --------------------------- */
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* HEADER & NAVIGATION STYLES */
+        header {
+            width: 100%;
+            background-color: var(--header-bg);
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: fixed; /* Fixes the header at the top */
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: flex-start; /* Aligns content to the left */
+            align-items: center;
+            position: relative;
+        }
+
+        .home-link {
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            color: var(--primary-red);
+            font-weight: 700;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .home-link:hover {
+            color: var(--secondary-pink);
+        }
+
+        /* DATE SECTION STYLES */
+        .date-ideas-container {
+            padding: 120px 20px 40px; /* Increased top padding to clear the fixed header */
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+            margin-top: 50px; /* Ensures the container starts below the header */
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            color: var(--primary-red);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        /* Grid Layout for Cards */
+        .ideas-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* Individual Date Card Styling */
+        .date-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(176, 30, 73, 0.15);
+            padding: 30px;
+            max-width: 350px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--secondary-pink);
+        }
+
+        .date-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(176, 30, 73, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            color: var(--secondary-pink);
+            margin-bottom: 15px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5em;
+            color: var(--primary-red);
+            margin: 10px 0;
+        }
+
+        .card-description {
+            font-size: 0.95em;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            min-height: 60px;
+        }
+
+        /* Learn More Button Styling */
+        .learn-more-btn {
+            background-color: var(--primary-red);
+            color: var(--text-light);
+            /* Keep existing button styles */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease;
+            /* Added for anchor tag <a> to look like a button */
+            text-decoration: none; 
+            display: inline-block; 
+        }
+
+        .learn-more-btn:hover {
+            background-color: var(--secondary-pink);
+        }
+
+        /* Responsive Design for smaller screens */
+        @media (max-width: 900px) {
+            .ideas-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .date-card {
+                max-width: 80%;
+            }
+
+            header {
+                padding: 10px 20px;
+            }
+            
+            /* Move music button below the title on small screens */
+            .music-toggle-container {
+                position: static;
+                transform: none;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            .navbar {
+                 flex-direction: column;
+                 align-items: flex-start;
+            }
+            .music-instruction {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio autoplay loop muted id="background-music">
+        <source src="Snowman.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+
+    <header>
+        <nav class="navbar">
+            <a href="dashboard.html" class="home-link">
+                <i class="fas fa-heart"></i> Dalencia Sparks
+            </a>
+            
+            <div class="music-toggle-container">
+                <p class="music-instruction">Click for music:</p>
+                <button id="music-toggle-button" class="music-button" title="Toggle Background Music">
+                    <i class="fas fa-volume-off" id="music-icon"></i>
+                </button>
+            </div>
+            </nav>
+    </header>
+
+    <section class="date-ideas-container">
+        <h2 class="section-title">✨ Date Ideas</h2>
+        <div class="ideas-grid">
+
+            <div class="date-card" id="rooftop-dinner">
+                <i class="fas fa-utensils card-icon"></i>
+                <h3 class="card-title">Private Rooftop Dinner</h3>
+                <p class="card-description">Savor gourmet cuisine with breathtaking city views under the stars. An exclusive, unforgettable experience.</p>
+                <a href="diner.html" class="learn-more-btn">Learn More</a>
+                </div>
+
+            <div class="date-card" id="cooking-class">
+                <i class="fas fa-kitchen-set card-icon"></i> 
+                <h3 class="card-title">Couples Cooking Class</h3>
+                <p class="card-description">Learn to cook together, create delicious, lasting memories, and enjoy your culinary creation.</p>
+                <a href="cook.html" class="learn-more-btn">Book Now</a>
+            </div>
+
+            <div class="date-card" id="stargazing-retreat">
+                <i class="fas fa-moon card-icon"></i>
+                <h3 class="card-title">Stargazing Retreat</h3>
+                <p class="card-description">Escape to a remote location for stargazing, cozy nights, and cosmic romance away from the city lights.</p>
+                <a href="retreat.html" class="learn-more-btn">Discover</a>
+            </div>
+
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- MUSIC SETUP ---
+            const music = document.getElementById('background-music');
+            const toggleButton = document.getElementById('music-toggle-button');
+            const musicIcon = document.getElementById('music-icon');
+
+            if (music) {
+                // Set volume to 50%
+                music.volume = 0.5;
+                
+                // Set initial icon state (muted)
+                musicIcon.className = 'fas fa-volume-off'; 
+
+                // Event listener for the Mute/Unmute button
+                toggleButton.addEventListener('click', () => {
+                    if (music.muted) {
+                        // Attempt to unmute and play
+                        music.muted = false;
+                        music.play().then(() => {
+                            // Success: update icon
+                            musicIcon.className = 'fas fa-volume-up';
+                        }).catch(e => {
+                            // Failure: re-mute
+                            console.error("Music play failed after user click:", e);
+                            music.muted = true;
+                            musicIcon.className = 'fas fa-volume-off';
+                        });
+
+                    } else {
+                        // Stop/Mute
+                        music.muted = true;
+                        musicIcon.className = 'fas fa-volume-off';
+                    }
+                });
+            }
+            // --- END MUSIC SETUP ---
+
+            // JAVASCRIPT for Date Cards
+            // MODIFICATION: The selector now specifically targets <button> elements only. 
+            // The <a> tag for "Private Rooftop Dinner" will now handle the navigation directly.
+            const buttons = document.querySelectorAll('.date-card button.learn-more-btn');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const card = button.closest('.date-card');
+                    const title = card.querySelector('.card-title').textContent;
+
+                    alert(`You clicked to learn more about: ${title}. \n\n(In a real website, this would take you to the booking or details page!)`);
+                });
+            });
+            
+        });
+    </script>
+</body>
+</html>

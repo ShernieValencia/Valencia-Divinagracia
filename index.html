@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Delencia Sparks Login</title>
+    <link rel="icon" type="image/x-icon" href="LOGO.png">
+
+    <style>
+        /* * START OF VIDEO BACKGROUND IMPLEMENTATION 
+        */
+
+        /* Video element styling */
+        #video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -100;
+            overflow: hidden;
+        }
+
+        /* Video fallback for unsupported browsers */
+        @media (min-aspect-ratio: 16/9) {
+            #video-background {
+                width: 100%;
+                height: auto;
+            }
+        }
+        @media (max-aspect-ratio: 16/9) {
+            #video-background {
+                width: auto;
+                height: 100%;
+            }
+        }
+        
+        /* --- AUDIO STYLING: Hide the audio element from the page --- */
+        #background-music {
+            display: none;
+        }
+        /* --- END AUDIO STYLING --- */
+
+        /* General body styling */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000; 
+        }
+
+        /* Petal element for falling animation */
+        .petal {
+            position: fixed;
+            top: -10vh;
+            font-size: 22px;
+            color: #ffe4ef;
+            opacity: 0.9;
+            animation: fall linear infinite;
+            pointer-events: none; 
+        }
+
+        /* Animate petal falling */
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.9; }
+            100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Card container styling */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 60px; 
+            width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+        }
+        
+        /* Container for elements shown after successful login (NEW) */
+        #postLoginContainer {
+            display: none;
+            margin-top: 30px;
+        }
+
+        /* Spark & Savour Title styling */
+        .main-title {
+            color:#e8a5c8;
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        /* Heading styling (Login/Create Account title) */
+        h1 {
+            color: #e6396f;
+            margin-bottom: 10px;
+        }
+
+        /* Subtitle / paragraph styling */
+        p {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Input field styling */
+        input {
+            width: calc(100% - 24px);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        /* General Button styling */
+        .action-button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 25px;
+            background: #e6396f;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* Button hover effect */
+        .action-button:hover {
+            background: #ff5f8a;
+        }
+        
+        /* Style for the post-login dashboard button (NEW) */
+        #dashboardBtn {
+            background: #71b871;
+            margin-top: 30px;
+        }
+        #dashboardBtn:hover {
+            background: #5a995a;
+        }
+
+        /* Toggle text for switching between login/signup */
+        .toggle {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #e6396f;
+            cursor: pointer;
+        }
+
+        /* Message display styling */
+        .message {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Success message */
+        .success {
+            color: #2ecc71;
+            font-size: 14px; 
+            font-weight: bold;
+        }
+
+        /* Error message */
+        .error {
+            color: #e74c3c;
+            font-size: 14px; 
+        }
+    </style>
+</head>
+<body>
+    
+    <video autoplay muted loop id="video-background">
+        <source src="Background romantic.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    
+    <audio autoplay muted loop id="background-music">
+        <source src="Snowman.mp3" type="audio/mp3">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="card">
+        
+        <h1 class="main-title">Delencia Sparks</h1>
+
+        <div id="loginFormContainer">
+            <div>
+                <h1 id="title">Login 💖</h1>
+                <p id="subtitle">Luxurious, European and Celestial Romantic feel.</p>
+            </div>
+
+            <input type="text" id="username" placeholder="Username" />
+            <input type="password" id="password" placeholder="Password" />
+
+            <button class="action-button" onclick="handleAction()" id="actionBtn">Login</button>
+
+            <div class="toggle" onclick="toggleMode()" id="toggleText">
+                Don't have an account? Create one
+            </div>
+
+            <div class="message" id="message"></div>
+        </div>
+        
+        <div id="postLoginContainer">
+            <p class="success" style="font-size: 18px; margin-bottom: 20px;">You're In! Ready to Spark a Connection? ✨</p>
+            <button class="action-button" id="dashboardBtn" onclick="goToDashboard()">
+                Go to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let isLogin = true; 
+        // Flag to track if music has been unmuted/started by user interaction
+        let musicStarted = false; 
+        
+        const loginFormContainer = document.getElementById('loginFormContainer');
+        const postLoginContainer = document.getElementById('postLoginContainer');
+        const music = document.getElementById('background-music');
+
+        // Function to reliably start the music with sound after a user interaction
+        function playMusicAfterInteraction() {
+            if (!musicStarted && music) {
+                // 1. Set volume to 50% (0.5)
+                music.volume = 0.5;
+                
+                // 2. Unmute the audio element
+                music.muted = false;
+                
+                // 3. Explicitly call play(), which is now allowed because the user clicked
+                music.play().catch(error => {
+                    // Log an error if it still fails, though it shouldn't after a click
+                    console.log("Failed to play music after user interaction:", error);
+                });
+
+                musicStarted = true; 
+            }
+        }
+        
+        // Initial setup for volume (if the browser allows, but we rely on the interaction to unmute)
+        document.addEventListener('DOMContentLoaded', (event) => {
+             if (music) {
+                music.volume = 0.5; 
+            }
+        });
+
+        // Function to create falling petals
+        function petals() {
+            const petal = document.createElement("div")
+            petal.classList.add("petal")
+            petal.textContent = "❀"
+            petal.style.left = Math.random() * 100 + "vw" 
+            petal.style.animationDuration = (Math.random() * 4 + 4) + "s" 
+            document.body.appendChild(petal)
+            setTimeout(() => petal.remove(), 9000) 
+        }
+        setInterval(petals, 350) 
+        
+        function goToDashboard() {
+            window.location.href = "dashboard.html"; 
+        }
+
+        // Toggle function calls the music-start function
+        function toggleMode() {
+            isLogin = !isLogin;
+            document.getElementById('title').innerText = isLogin ? 'Login 💖' : 'Create Account 💘';
+            document.getElementById('subtitle').innerText = isLogin
+                ? 'Welcome back, sweetheart'
+                : 'Join the love club';
+            document.getElementById('actionBtn').innerText = isLogin ? 'Login' : 'Create Account';
+            document.getElementById('toggleText').innerText = isLogin
+                ? "Don't have an account? Create one"
+                : 'Already have an account? Login';
+            document.getElementById('message').innerText = ''; 
+            
+            loginFormContainer.style.display = 'block';
+            postLoginContainer.style.display = 'none';
+            
+            // Start music on user interaction (click on toggle)
+            playMusicAfterInteraction();
+        }
+
+        // Handle action function calls the music-start function
+        function handleAction() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const message = document.getElementById('message');
+
+            // Start music on user interaction (click on Login/Create Account button)
+            playMusicAfterInteraction();
+
+            if (!username || !password) {
+                message.innerText = 'Please fill in all fields 💔';
+                message.className = 'message error';
+                loginFormContainer.style.display = 'block';
+                postLoginContainer.style.display = 'none';
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+            if (isLogin) {
+                if (users[username] && users[username] === password) {
+                    message.innerText = ''; 
+                    loginFormContainer.style.display = 'none'; 
+                    postLoginContainer.style.display = 'block'; 
+                } else {
+                    message.innerText = 'Invalid username or password 💔';
+                    message.className = 'message error';
+                    loginFormContainer.style.display = 'block';
+                    postLoginContainer.style.display = 'none';
+                }
+            } else {
+                if (users[username]) {
+                    message.innerText = 'Username already exists 💔';
+                    message.className = 'message error';
+                } else {
+                    users[username] = password;
+                    localStorage.setItem('users', JSON.stringify(users));
+                    message.innerText = 'Account created! You can login now 💖';
+                    message.className = 'message success';
+                    
+                    toggleMode();
+                }
+                loginFormContainer.style.display = 'block';
+                postLoginContainer.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
